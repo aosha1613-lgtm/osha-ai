@@ -1,6 +1,28 @@
+import base64
+import os
 import streamlit as st
 from google import genai
 from google.genai import types
+
+names = ["me.jpg", "me.jpeg", "me.png", "me.JPG", "me.PNG"]
+photo = next((n for n in names if os.path.exists(n)), None)
+
+if photo:
+    with open(photo, "rb") as f:
+        img = base64.b64encode(f.read()).decode()
+    kind = "png" if photo.lower().endswith("png") else "jpeg"
+    st.markdown(f"""
+    <style>
+    .me {{display:block; margin:20px auto; width:160px; height:160px;
+          border-radius:50%; object-fit:cover; border:4px solid #00b4d8;
+          animation: float 3s ease-in-out infinite;}}
+    @keyframes float {{
+      0%, 100% {{transform:translateY(0); box-shadow:0 0 10px #00b4d8;}}
+      50% {{transform:translateY(-15px); box-shadow:0 0 35px #00b4d8;}}
+    }}
+    </style>
+    <img class="me" src="data:image/{kind};base64,{img}">
+    """, unsafe_allow_html=True)
 
 st.title("OSHA AI 🤖")
 
@@ -15,14 +37,14 @@ if "chat" not in st.session_state:
     st.session_state.messages = []
 
 for role, text in st.session_state.messages:
-    st.chat_message(role).write(text)
+    st.chat_message(role, avatar=photo if role == "assistant" else None).write(text)
 
 question = st.chat_input("اكتب سؤالك...")
 if question:
     st.chat_message("user").write(question)
     try:
         answer = st.session_state.chat.send_message(question).text
-        st.chat_message("assistant").write(answer)
+        st.chat_message("assistant", avatar=photo).write(answer)
         st.session_state.messages += [("user", question), ("assistant", answer)]
     except Exception:
         st.error("حصلت مشكلة، استنى شوية وجرب تاني.")
