@@ -31,7 +31,12 @@ if "chat" not in st.session_state:
     st.session_state.chat = st.session_state.client.chats.create(
         model="gemini-3.5-flash-lite",
         config=types.GenerateContentConfig(
-            system_instruction="اسمك OSHA AI. رد بالعربي المصري باختصار ووضوح."
+            system_instruction="""اسمك OSHA AI. رد بالعربي المصري بوضوح.
+تخصصك:
+1. البرمجة: اكتب كود كامل واشرحه ببساطة وساعد في حل الأخطاء.
+2. التعليم: اشرح خطوة خطوة بأمثلة، واختم بسؤال للتأكد من الفهم.
+3. المقالات: اكتب بعنوان ومقدمة وعناوين فرعية وخاتمة.
+4. الصور والفيديو: انت مش بتنشئها بنفسك، لكن اكتب Prompt احترافي بالإنجليزي، ووجّه المستخدم لتطبيق Gemini للصور وGoogle Flow للفيديو."""
         ),
     )
     st.session_state.messages = []
