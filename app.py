@@ -13,15 +13,18 @@ if photo:
     kind = "png" if photo.lower().endswith("png") else "jpeg"
     st.markdown(f"""
     <style>
-    .me {{display:block; margin:20px auto; width:160px; height:160px;
+    .me {{display:block; margin:30px auto; width:170px; height:170px;
           border-radius:50%; object-fit:cover; border:4px solid #00b4d8;
-          animation: float 3s ease-in-out infinite;}}
-    @keyframes float {{
-      0%, 100% {{transform:translateY(0); box-shadow:0 0 10px #00b4d8;}}
-      50% {{transform:translateY(-15px); box-shadow:0 0 35px #00b4d8;}}
+          box-shadow:0 0 30px #00b4d8;
+          animation: look 8s ease-in-out infinite;}}
+    @keyframes look {{
+      0%, 100% {{transform: perspective(500px) translate(0,0) rotateX(0deg) rotateY(0deg);}}
+      20% {{transform: perspective(500px) translate(0,-15px) rotateX(30deg) rotateY(0deg);}}
+      40% {{transform: perspective(500px) translate(0,15px) rotateX(-30deg) rotateY(0deg);}}
+      60% {{transform: perspective(500px) translate(15px,0) rotateX(0deg) rotateY(35deg);}}
+      80% {{transform: perspective(500px) translate(-15px,0) rotateX(0deg) rotateY(-35deg);}}
     }}
-    </style>
-    <img class="me" src="data:image/{kind};base64,{img}">
+    </style>    <img class="me" src="data:image/{kind};base64,{img}">
     """, unsafe_allow_html=True)
 
 st.title("OSHA AI 🤖")
