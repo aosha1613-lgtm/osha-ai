@@ -1,4 +1,5 @@
 import base64
+import glob
 import io
 import os
 import re
@@ -16,6 +17,14 @@ MODES = {
     "تعليم": "انت مدرس صبور: اشرح خطوة خطوة بأمثلة، واختم بسؤال للتأكد من الفهم.",
     "مقالات": "انت كاتب محترف: عنوان ومقدمة وعناوين فرعية وخاتمة.",
 }
+
+DATA = ""
+for path in sorted(glob.glob("data_*.txt")):
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
+        DATA += f"\n\n### {path}\n{f.read()}"
+if DATA:
+    DATA = ("\nدي معلومات المستخدم. اعتمد عليها في الأسئلة المتعلقة بيها، "
+            "ولو الإجابة مش فيها قول كده بوضوح:" + DATA)
 
 st.set_page_config(page_title="OSHA AI", page_icon="🤖")
 
@@ -77,7 +86,7 @@ def speak(text):
 
 
 def ask(parts, extra=""):
-    config = types.GenerateContentConfig(system_instruction=BASE + MODES[mode] + extra)
+    config = types.GenerateContentConfig(system_instruction=BASE + MODES[mode] + extra + DATA)
     try:
         return st.session_state.chat.send_message(parts, config=config).text
     except Exception as e:
